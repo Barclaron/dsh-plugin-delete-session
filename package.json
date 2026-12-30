@@ -1,0 +1,56 @@
+{
+  "name": "dsh-plugin-delete-session",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Adds a 删除对话 action to the DSH Session row menu, uses the Workspace registry deletion transaction for cold Sessions, and guards attached Sessions with a controlled fallback that removes logs, caches, and Workspace membership together.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Barclaron/dsh-plugin-delete-session.git"
+  },
+  "homepage": "https://github.com/Barclaron/dsh-plugin-delete-session#readme",
+  "bugs": {
+    "url": "https://github.com/Barclaron/dsh-plugin-delete-session/issues"
+  },
+  "type": "module",
+  "main": "lib/host.js",
+  "exports": {
+    ".": {
+      "default": "./lib/host.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "scripts",
+    "test",
+    "install.ps1",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node test/host.test.mjs && node test/client.test.mjs && node test/build.test.mjs",
+    "test:install": "powershell -NoProfile -ExecutionPolicy Bypass -File test/install.test.ps1"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "license": "MIT"
+}

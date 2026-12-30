@@ -1,0 +1,9 @@
+# The dsh-plugin-delete-session bundle patch: one row inserted over the profile root.
+#
+# The row activates the package's Host half, which owns the authenticated
+# `/api/session.delete` route. The browser half ships through the same package's
+# `dsh.client` declaration and is discovered by the client module system.
+
+- insert:
+    - id: delete-session
+      name: 'dsh-plugin-delete-session'
